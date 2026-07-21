@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cybersecurity Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E14;
+    --panel:#111823;
+    --cyan:#3DDC97;
+    --alert:#FF5C5C;
+    --blue:#3B82F6;
+    --text:#E7ECF3;
+    --muted:#7C8798;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .display{font-family:'Sora',sans-serif;}
+
+  nav{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 44px;border-bottom:1px solid #1B2431;
+  }
+  nav .logo{font-family:'Sora',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px;}
+  nav .logo .lock{color:var(--cyan);}
+  nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:26px;}
+  .secure-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    background:#0F2A20;color:var(--cyan);font-size:12px;font-weight:600;
+    padding:6px 14px;border-radius:20px;font-family:'IBM Plex Mono',monospace;
+  }
+  .secure-pill i{width:7px;height:7px;border-radius:50%;background:var(--cyan);display:inline-block;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  .hero{
+    max-width:1080px;margin:0 auto;padding:70px 24px 50px;
+    display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:center;
+  }
+  .hero .photo-wrap{
+    position:relative;width:100%;aspect-ratio:1/1.05;border-radius:16px;overflow:hidden;
+    border:1px solid #1B2431;
+  }
+  .hero .photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05);}
+  .hero .photo-wrap::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 60%,rgba(10,14,20,.85));
+  }
+  .scan-tag{
+    position:absolute;bottom:14px;left:14px;right:14px;z-index:2;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--cyan);
+    background:rgba(10,14,20,.7);padding:8px 12px;border-radius:6px;border:1px solid #1B2431;
+  }
+
+  .hero .eyebrow{color:var(--cyan);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;}
+  .hero h1{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(30px,5vw,48px);margin:14px 0 8px;line-height:1.1;}
+  .hero .role{color:var(--muted);font-size:16px;margin-bottom:16px;}
+  .hero p.desc{color:#B7C0CC;font-size:15.5px;max-width:460px;line-height:1.6;}
+  .hero .btn-row{margin-top:24px;display:flex;gap:12px;}
+  .btn{padding:11px 22px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;}
+  .btn.primary{background:var(--cyan);color:#0A0E14;}
+  .btn.ghost{border:1px solid var(--muted);color:var(--text);}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1B2431;margin:50px 0;}
+  .stat{background:var(--bg);padding:26px 16px;text-align:center;}
+  .stat .num{font-family:'Sora',sans-serif;font-weight:800;font-size:30px;color:var(--cyan);}
+  .stat .label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:6px;}
+
+  section{max-width:1080px;margin:0 auto;padding:50px 24px;}
+  h2.label{
+    font-family:'Sora',sans-serif;font-size:14px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.08em;margin-bottom:24px;
+    display:flex;align-items:center;gap:12px;
+  }
+  h2.label::after{content:"";flex:1;height:1px;background:#1B2431;}
+
+  .certs{display:flex;gap:12px;flex-wrap:wrap;}
+  .cert{
+    background:var(--panel);border:1px solid #1B2431;border-radius:10px;
+    padding:14px 18px;font-size:13px;display:flex;align-items:center;gap:10px;
+  }
+  .cert .badge{width:8px;height:8px;border-radius:50%;background:var(--cyan);}
+
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .svc{background:var(--panel);border:1px solid #1B2431;border-radius:10px;padding:22px;}
+  .svc .icon{width:36px;height:36px;border-radius:8px;background:#132030;display:flex;align-items:center;justify-content:center;color:var(--cyan);font-weight:700;margin-bottom:14px;font-family:'IBM Plex Mono',monospace;}
+  .svc h3{font-size:15.5px;margin-bottom:8px;}
+  .svc p{font-size:13px;color:var(--muted);line-height:1.5;}
+
+  .log{background:var(--panel);border:1px solid #1B2431;border-radius:10px;overflow:hidden;font-family:'IBM Plex Mono',monospace;font-size:13px;}
+  .log-row{display:grid;grid-template-columns:120px 1fr 110px;gap:14px;padding:14px 20px;border-bottom:1px solid #1B2431;align-items:center;}
+  .log-row:last-child{border-bottom:none;}
+  .log-row .time{color:var(--muted);}
+  .log-row .status{font-size:11px;padding:3px 10px;border-radius:10px;text-align:center;}
+  .status.patched{background:#0F2A20;color:var(--cyan);}
+  .status.mitigated{background:#132030;color:var(--blue);}
+
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .case{background:var(--panel);border:1px solid #1B2431;border-radius:12px;padding:24px;}
+  .case h3{font-family:'Sora',sans-serif;font-size:16px;margin-bottom:10px;}
+  .case p{color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:12px;}
+  .case .tags span{font-size:11px;background:#132030;color:var(--cyan);padding:3px 10px;border-radius:10px;margin-right:6px;font-family:'IBM Plex Mono',monospace;}
+
+  .contact-card{
+    background:var(--panel);border:1px solid #1B2431;border-radius:16px;padding:40px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+  }
+  .contact-card h2{font-family:'Sora',sans-serif;font-size:22px;font-weight:700;}
+  .contact-card .links a{color:var(--cyan);margin-left:20px;text-decoration:none;font-size:14px;font-family:'IBM Plex Mono',monospace;}
+
+  footer{text-align:center;padding:30px;color:var(--muted);font-size:12px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="lock">🔒</span>Your Name</div>
+  <div style="display:flex;align-items:center;gap:24px;">
+    <a href="#services">Services</a>
+    <a href="#work">Case Studies</a>
+    <div class="secure-pill"><i></i>0 active threats</div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="photo-wrap">
+    <img src="profile-photo-cyber.png" alt="Profile photo">
+    <div class="scan-tag">$ scan --target=self<br>&gt; status: verified ✓</div>
+  </div>
+  <div>
+    <div class="eyebrow">// Cybersecurity Analyst</div>
+    <h1>Finding the gaps<br>before attackers do.</h1>
+    <div class="role">Security Analyst — Web App &amp; Network Security</div>
+    <p class="desc">A line about your focus — e.g. "I help startups find and fix security vulnerabilities before they become breaches, through audits, penetration testing, and staff training."</p>
+    <div class="btn-row">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="#work">View case studies</a>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="num">40+</div><div class="label">Audits Completed</div></div>
+  <div class="stat"><div class="num">120</div><div class="label">Vulnerabilities Found</div></div>
+  <div class="stat"><div class="num">99.9%</div><div class="label">Client Uptime</div></div>
+  <div class="stat"><div class="num">3</div><div class="label">Certifications</div></div>
+</div>
+
+<section id="services">
+  <h2 class="label">Certifications</h2>
+  <div class="certs">
+    <div class="cert"><span class="badge"></span>Certified Ethical Hacker (CEH)</div>
+    <div class="cert"><span class="badge"></span>CompTIA Security+</div>
+    <div class="cert"><span class="badge"></span>OSCP (in progress)</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="label">Services</h2>
+  <div class="services">
+    <div class="svc"><div class="icon">P</div><h3>Penetration Testing</h3><p>Simulated attacks on web apps and networks to uncover exploitable weaknesses.</p></div>
+    <div class="svc"><div class="icon">A</div><h3>Security Audits</h3><p>Full infrastructure review against OWASP and industry-standard checklists.</p></div>
+    <div class="svc"><div class="icon">I</div><h3>Incident Response</h3><p>Rapid containment and root-cause analysis when something goes wrong.</p></div>
+    <div class="svc"><div class="icon">T</div><h3>Security Training</h3><p>Phishing-awareness workshops for non-technical teams.</p></div>
+    <div class="svc"><div class="icon">C</div><h3>Compliance Support</h3><p>Helping teams meet ISO 27001 / SOC 2 readiness requirements.</p></div>
+    <div class="svc"><div class="icon">M</div><h3>Continuous Monitoring</h3><p>Setting up alerting for unusual access patterns and traffic anomalies.</p></div>
+  </div>
+</section>
+
+<section id="work">
+  <h2 class="label">Case studies</h2>
+  <div class="case-grid">
+    <div class="case">
+      <h3>Fintech App — Pre-launch Security Audit</h3>
+      <p>Found and helped patch a critical authentication bypass before public launch, preventing potential account takeovers.</p>
+      <div class="tags"><span>OWASP Top 10</span><span>Burp Suite</span></div>
+    </div>
+    <div class="case">
+      <h3>E-commerce Platform — Payment Flow Review</h3>
+      <p>Identified an insecure API endpoint exposing partial card metadata; worked with dev team to remediate within 48 hours.</p>
+      <div class="tags"><span>API Security</span><span>PCI-DSS</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="label">Recent activity log</h2>
+  <div class="log">
+    <div class="log-row"><span class="time">2 days ago</span><span>SQL injection vector found in login form — client A</span><span class="status patched">Patched</span></div>
+    <div class="log-row"><span class="time">1 week ago</span><span>Weak session token expiry — client B</span><span class="status patched">Patched</span></div>
+    <div class="log-row"><span class="time">2 weeks ago</span><span>Suspicious login pattern flagged — client C</span><span class="status mitigated">Mitigated</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-card">
+    <h2>Let's secure your systems</h2>
+    <div class="links">
+      <a href="#">Email</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Resume</a>
+    </div>
+  </div>
+</section>
+
+<footer>Replace placeholder text (name, stats, case studies) with your real details before sharing.</footer>
+
+</body>
+</html>
